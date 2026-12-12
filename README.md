@@ -36,23 +36,6 @@ Aplikasi web untuk pengelolaan toko material bangunan: mencatat produk, mengelol
 
 ---
 
-## 📂 Struktur Project
-project/
-├── index.html # Dashboard (stats + charts + recent sales)
-├── products.html # Manajemen produk & stok
-├── sales.html # Transaksi penjualan & riwayat
-├── css/
-│ └── style.css # Styling global (monochrome dark theme)
-├── js/
-│ ├── app.js # Shared utils, storage, seed data, reveal
-│ ├── dashboard.js # Render stats & Chart.js (grayscale)
-│ ├── products.js # CRUD produk + filter + validasi
-│ └── sales.js # Cart + checkout + riwayat
-└── README.md
-
-
----
-
 ## 🚀 Cara Menjalankan
 
 1. Clone / download seluruh folder project.
@@ -91,24 +74,10 @@ project/
 
 ---
 
-## 🖼️ Gambar Produk
-
-Gambar default menggunakan **Unsplash CDN** (bebas pakai) dengan fallback otomatis jika URL gagal load. User bisa memasukkan URL gambar sendiri saat tambah/edit produk. Semua gambar ditampilkan **grayscale** dan kembali berwarna saat card di-hover.
-
----
 
 ## 🧠 Konsep Bisnis
 
-**Alur kerja aplikasi:**
-[Master Produk] → [Stok Bertambah/Berkurang]
-↓
-[Transaksi Penjualan] → [Stok Otomatis Berkurang]
-↓
-[Dashboard Analytics] → [Insight: revenue, produk terlaris, stok rendah]
-
-
 **Aturan bisnis:**
-- Diskon otomatis 5% jika subtotal > Rp 500.000
 - Stok tidak boleh minus (dikurangi saat checkout, di-clamp ke 0)
 - Produk dengan stok ≤ 10 dianggap "stok rendah" (warning)
 - Produk dengan stok 0 dianggap "stok habis" (danger)
@@ -118,8 +87,6 @@ Gambar default menggunakan **Unsplash CDN** (bebas pakai) dengan fallback otomat
 
 ## ✅ Checklist Ketentuan
 
-- [x] Minimal 3 halaman HTML saling terhubung (index, products, sales)
-- [x] Minimal 5 fitur utama (7 fitur diterapkan)
 - [x] HTML5 + Semantic HTML
 - [x] CSS responsif (breakpoint 1024 / 768 / 480 px)
 - [x] Motion.dev + Anime.js terintegrasi
@@ -128,11 +95,6 @@ Gambar default menggunakan **Unsplash CDN** (bebas pakai) dengan fallback otomat
 - [x] jQuery digunakan (event handler `.on()`, DOM creation `.appendTo()`, animasi hover)
 - [x] Validasi form (nama, harga, stok, kategori, sub kategori)
 - [x] LocalStorage sebagai database
-- [x] Website jalan langsung di browser tanpa backend
-- [x] Dashboard + diagram/chart (Chart.js, grayscale palette)
-- [x] Gambar produk (Unsplash CDN + fallback + grayscale hover)
-- [x] Produk per kategori & sub kategori
-- [x] Tema monochrome konsisten
 
 ---
 
