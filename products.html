@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BangunStore — Produk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">▰</span> Bangun<span>Store</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="products.html" class="active">Produk</a>
+      <a href="sales.html">Penjualan</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="page-head reveal">
+      <div>
+        <p class="eyebrow">Inventory</p>
+        <h1 class="page-title">Kelola Produk</h1>
+        <p class="page-sub">Tambah, ubah, dan pantau stok material bangunan.</p>
+      </div>
+      <button class="btn btn-primary" id="openAddModal">+ Tambah Produk</button>
+    </section>
+
+    <!-- Filter & Search -->
+    <section class="filter-bar reveal">
+      <input type="search" id="searchInput" class="input" placeholder="🔍 Cari produk..." />
+      <select id="categoryFilter" class="input select">
+        <option value="">Semua Kategori</option>
+      </select>
+      <select id="subFilter" class="input select">
+        <option value="">Semua Sub Kategori</option>
+      </select>
+      <select id="sortFilter" class="input select">
+        <option value="name">Urut: Nama</option>
+        <option value="price-asc">Harga: Rendah → Tinggi</option>
+        <option value="price-desc">Harga: Tinggi → Rendah</option>
+        <option value="stock-asc">Stok: Sedikit</option>
+      </select>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="productGrid" class="product-grid"></section>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal">
+        <header class="modal-head">
+          <h2 id="modalTitle">Tambah Produk</h2>
+          <button class="modal-close" id="closeModal">✕</button>
+        </header>
+        <form id="productForm" class="form">
+          <input type="hidden" id="productId" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Nama Produk *</label>
+              <input type="text" id="name" required minlength="3" placeholder="Contoh: Semen Gresik 50kg" />
+              <span class="error" id="err-name"></span>
+            </div>
+            <div class="form-group">
+              <label for="category">Kategori *</label>
+              <select id="category" required>
+                <option value="">Pilih kategori</option>
+                <option value="Material Dasar">Material Dasar</option>
+                <option value="Besi & Logam">Besi & Logam</option>
+                <option value="Cat & Finishing">Cat & Finishing</option>
+                <option value="Alat & Perkakas">Alat & Perkakas</option>
+                <option value="Sanitasi">Sanitasi</option>
+              </select>
+              <span class="error" id="err-category"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="subCategory">Sub Kategori *</label>
+              <select id="subCategory" required>
+                <option value="">Pilih sub kategori</option>
+              </select>
+              <span class="error" id="err-subCategory"></span>
+            </div>
+            <div class="form-group">
+              <label for="image">URL Gambar Produk</label>
+              <input type="url" id="image" placeholder="https://images.unsplash.com/..." />
+              <span class="error" id="err-image"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="price">Harga (Rp) *</label>
+              <input type="number" id="price" required min="1000" placeholder="45000" />
+              <span class="error" id="err-price"></span>
+            </div>
+            <div class="form-group">
+              <label for="stock">Stok *</label>
+              <input type="number" id="stock" required min="0" placeholder="100" />
+              <span class="error" id="err-stock"></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="unit">Satuan *</label>
+            <select id="unit" required>
+              <option value="pcs">pcs</option>
+              <option value="sak">sak</option>
+              <option value="batang">batang</option>
+              <option value="meter">meter</option>
+              <option value="kaleng">kaleng</option>
+              <option value="set">set</option>
+            </select>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-ghost" id="cancelBtn">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 BangunStore</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@10.16.2/dist/motion.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

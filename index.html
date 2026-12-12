@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BangunStore — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <span class="brand-mark">▰</span> Bangun<span>Store</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="products.html">Produk</a>
+      <a href="sales.html">Penjualan</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+  </header>
+
+  <main class="container">
+    <section class="hero reveal">
+      <p class="eyebrow">Inventory & Sales Management</p>
+      <h1 class="hero-title">
+        Kelola Toko Material <br>
+        <span class="accent">Lebih Cerdas.</span>
+      </h1>
+      <p class="hero-sub">Pantau stok, catat penjualan, dan lihat performa bisnis dalam satu dashboard.</p>
+      <div class="hero-actions">
+        <a href="sales.html" class="btn btn-primary">+ Transaksi Baru</a>
+        <a href="products.html" class="btn btn-ghost">Lihat Produk →</a>
+      </div>
+    </section>
+
+    <section class="stats-grid reveal">
+      <article class="stat-card">
+        <span class="stat-label">Total Produk</span>
+        <h2 class="stat-value" id="statProducts">0</h2>
+        <span class="stat-note">item terdaftar</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Stok Rendah</span>
+        <h2 class="stat-value warning" id="statLowStock">0</h2>
+        <span class="stat-note">perlu restock</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Transaksi</span>
+        <h2 class="stat-value" id="statSales">0</h2>
+        <span class="stat-note">total penjualan</span>
+      </article>
+      <article class="stat-card highlight">
+        <span class="stat-label">Pendapatan</span>
+        <h2 class="stat-value" id="statRevenue">Rp 0</h2>
+        <span class="stat-note">keseluruhan</span>
+      </article>
+    </section>
+
+    <section class="charts-grid reveal">
+      <article class="chart-card">
+        <header class="chart-head">
+          <h3>Penjualan 7 Hari Terakhir</h3>
+          <span class="badge">Revenue</span>
+        </header>
+        <div class="chart-wrap"><canvas id="salesChart"></canvas></div>
+      </article>
+      <article class="chart-card">
+        <header class="chart-head">
+          <h3>Distribusi Kategori</h3>
+          <span class="badge">Produk</span>
+        </header>
+        <div class="chart-wrap"><canvas id="categoryChart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="charts-grid reveal">
+      <article class="chart-card wide">
+        <header class="chart-head">
+          <h3>Produk Terlaris</h3>
+          <span class="badge">Top 5</span>
+        </header>
+        <div class="chart-wrap"><canvas id="topProductsChart"></canvas></div>
+      </article>
+      <article class="chart-card">
+        <header class="chart-head">
+          <h3>Status Stok</h3>
+          <span class="badge">Gudang</span>
+        </header>
+        <div class="chart-wrap"><canvas id="stockChart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="table-card reveal">
+      <header class="chart-head">
+        <h3>Transaksi Terbaru</h3>
+        <a href="sales.html" class="link-arrow">Semua →</a>
+      </header>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Invoice</th>
+              <th>Pelanggan</th>
+              <th>Tanggal</th>
+              <th>Item</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="recentSalesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 BangunStore</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.1/lib/anime.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@10.16.2/dist/motion.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
